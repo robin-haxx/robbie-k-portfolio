@@ -50,9 +50,11 @@
             }
         </style>
         <!-- <script language="javascript" type="text/javascript" src="music_GAMEOFLIFE.js"></script> -->
-   
+
     <!-- <script language="javascript" type="text/javascript" src="home.js"></script> -->
-        
+
+        <!-- lets the stylesheet hide the tabs that aren't open (site.js picks which one is) -->
+        <script>document.documentElement.classList.add('js');</script>
         <link href="home.css" rel="stylesheet">
     </head>
     <body>
@@ -80,39 +82,46 @@
                     </div>
             
 
-        <nav class="navigation-bar" >
+        <nav class="navigation-bar" aria-label="Main">
             <ul class="navigation">
-
-                <li class="navigation__item navigation__item--active" id="nav-about">
-                    <a href="#about">About</a>
+                <li class="navigation__item navigation__item--active">
+                    <a href="#home">Home</a>
                 </li>
-                <li class="navigation__item" id="nav-avian-age">
+                <li class="navigation__item">
                     <a href="#avian-age">Avian Age</a>
                 </li>
-                <li class="navigation__item" id="nav-projects">
-                    <a href="#projects">Projects</a>
+                <li class="navigation__item">
+                    <a href="#multimedia">Multimedia<span class="nav-long"> Design</span></a>
                 </li>
-                <!-- <li class="navigation__item" id="nav-contact">
-                    <a href="#contact">Contact</a>
-                </li> -->
+                <li class="navigation__item">
+                    <a href="#art">Art</a>
+                </li>
             </ul>
         </nav>
 
         <div>
             <script language="javascript" type="text/javascript" src="system_runner.js"></script>
             <script  src="home.js"></script>
-            
+
         </div>
 
-        <section class="about" id="about">
-            
+        <!--
+            Each <section data-tab> below is one tab. The nav links switch between them by id
+            (#home, #avian-age, #multimedia, #art). A link to anything inside a tab, e.g. #crystal-kowhai,
+            opens that tab and scrolls to it. Old links to #about and #projects still work.
+        -->
+        <main>
+
+        <!-- ===================== HOME ===================== -->
+        <section class="about is-active" id="home" data-tab>
+
             <div class="heading__line-1">
-                <br><br>Kia ora, I'm 
+                <br><br>Kia ora, I'm
                 <span>Robbie.</span>
-                
+
             </div>
             <div class="heading__line-2">I design with nature + pixels.</div>
-                
+
             <!-- <h2 class="about__heading section-heading">Outlook ←   → Knowledge</h2> -->
             <div class="about__content">
                 <!-- <div class="profile">
@@ -121,7 +130,7 @@
 
                     </div>
                     <p class="profile__blurb">My background is in spatial
-                        design, and I am drawn to all sorts 
+                        design, and I am drawn to all sorts
                         of traditional + digital mediums.
                         My work explores possibilities to make the digital
                         world a little more organic.<br>
@@ -178,45 +187,91 @@
                     </div>
                 </div> -->
             </div>
+
+            <!-- current project -->
+            <div class="page__intro home__intro">
+                <p class="page__eyebrow">Current focus</p>
+                <h2 class="page__title">Avian Age</h2>
+                <p class="page__lede">
+                    A framework for digital media about the natural history of Aotearoa.
+                    Grounded in real ecology research, as well as emergent systems design principles, it features terrestrial flora and avifauna, climate and landscape. <br>I adapt this into
+                    games and installations; that teach how the native ecosystem holds together, through hands-on play.
+                </p>
+                <div class="actions">
+                    <a class="btn btn--lg btn--primary" href="#avian-age">Projects</a>
+                    <a class="btn btn--lg" href="https://www.patreon.com/AvianAge" target="_blank" rel="noopener">Development blog</a>
+                    <a class="btn btn--lg" href="https://verteks.itch.io/avian-age-demo" target="_blank" rel="noopener">itch.io</a>
+                    <a class="btn btn--lg" href="https://www.instagram.com/robbiek_art/" target="_blank" rel="noopener">Instagram</a>
+                </div>
+            </div>
+
+            <!-- Messages are sent through formsubmit.co to the address in the form's action. -->
+            <div class="contact" id="contact">
+                <h2 class="contact__title">Get in touch!</h2>
+                <form class="contact__form" action="https://formsubmit.co/kinnairdrobbie@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New message from verteks.art"/>
+                    <input type="hidden" name="_template" value="box"/>
+                    <input type="hidden" name="_next" value="https://verteks.art/#contact"/>
+                    <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+
+                    <label class="field">
+                        <span class="field__label">Name</span>
+                        <input type="text" name="name" autocomplete="name" required/>
+                    </label>
+                    <label class="field">
+                        <span class="field__label">Email</span>
+                        <input type="email" name="email" autocomplete="email" required/>
+                    </label>
+                    <label class="field">
+                        <span class="field__label">Message</span>
+                        <textarea name="message" rows="6" required></textarea>
+                    </label>
+                    <div class="contact__footer">
+                        <button type="submit" class="btn btn--primary btn--lg">Send</button>
+                        <p class="contact__status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </div>
         </section>
 
-        <section class="aa" id="avian-age" aria-labelledby="aa-title">
-            <header class="aa__intro">
-                <p class="aa__eyebrow">Current focus</p>
-                <h2 class="aa__title" id="aa-title">Avian Age</h2>
-                <p class="aa__lede">
+        <!-- ===================== AVIAN AGE ===================== -->
+        <section class="page" id="avian-age" data-tab aria-labelledby="aa-title">
+            <header class="page__intro">
+                <p class="page__eyebrow">Current focus</p>
+                <h2 class="page__title" id="aa-title">Avian Age</h2>
+                <p class="page__lede">
                     A framework for digital media about the natural history of Aotearoa.
                     Grounded in real ecology research, as well as emergent systems design principles, it features terrestrial flora and avifauna, climate and landscape. <br>I adapt this into
                     games and installations; that teach how the native ecosystem holds together, through hands-on play.
                 </p>
             </header>
 
-            <article class="aa-card">
-                <div class="aa-card__media">
-                    <a class="aa-shot aa-shot--main" href="imgs/avian-age/avian-age-the-tops.jpg" target="_blank" rel="noopener">
+            <article class="card">
+                <div class="card__media">
+                    <a class="shot shot--main" href="imgs/avian-age/avian-age-the-tops.jpg" target="_blank" rel="noopener">
                         <img src="imgs/avian-age/avian-age-the-tops.jpg" width="1600" height="900" loading="lazy" decoding="async"
                              alt="Avian Age gameplay: a top-down view of beech forest and tussock on a mountain top, with moa gathered around a nest and an eagle nearby."/>
                     </a>
-                    <ul class="aa-strip aa-strip--two">
+                    <ul class="strip strip--two">
                         <li>
-                            <a class="aa-shot" href="imgs/avian-age/avian-age-te-whe.jpg" target="_blank" rel="noopener">
+                            <a class="shot" href="imgs/avian-age/avian-age-te-whe.jpg" target="_blank" rel="noopener">
                                 <img src="imgs/avian-age/avian-age-te-whe.jpg" width="1280" height="720" loading="lazy" decoding="async"
                                      alt="Te Whē, the mantis guide, introducing the two moa families in a dialogue panel."/>
                             </a>
-                            <span class="aa-strip__caption">Te Whē, the mantis guide</span>
+                            <span class="caption">Te Whē, the mantis guide</span>
                         </li>
                         <li>
-                            <a class="aa-shot" href="imgs/avian-age/avian-age-hatching.jpg" target="_blank" rel="noopener">
+                            <a class="shot" href="imgs/avian-age/avian-age-hatching.jpg" target="_blank" rel="noopener">
                                 <img src="imgs/avian-age/avian-age-hatching.jpg" width="1280" height="720" loading="lazy" decoding="async"
                                      alt="A close view of a moa nest under a storm cloud as a chick hatches."/>
                             </a>
-                            <span class="aa-strip__caption">A chick hatches under storm cover</span>
+                            <span class="caption">A chick hatches under storm cover</span>
                         </li>
                     </ul>
                 </div>
-                <div class="aa-card__body">
-                    <p class="aa-card__kicker">The game · In development</p>
-                    <h3 class="aa-card__title">Avian Age</h3>
+                <div class="card__body">
+                    <p class="kicker">The game · In development</p>
+                    <h3 class="card__title">Avian Age</h3>
                     <p>
                         A real-time ecosystem game set in glacial-age Aotearoa. You play a kaitiaki,
                         a guardian, keeping moa alive on the mountain tops: growing the plants they
@@ -227,50 +282,50 @@
                         ecosystem. You have a few tools, and you learn the rest by watching what
                         the land does through the seasons.
                     </p>
-                    <dl class="aa-facts">
+                    <dl class="facts">
                         <div><dt>Built with</dt><dd>JavaScript, p5.js, WebGL</dd></div>
                         <div><dt>Status</dt><dd>Public demo, new version on the way</dd></div>
                     </dl>
-                    <div class="aa-actions">
-                        <a class="aa-btn aa-btn--primary" href="https://verteks.itch.io/avian-age-demo" target="_blank" rel="noopener">Play the demo</a>
-                        <a class="aa-btn" href="https://ruleofbirds.blog/" target="_blank" rel="noopener">Development blog</a>
+                    <div class="actions">
+                        <a class="btn btn--lg btn--primary" href="https://verteks.itch.io/avian-age-demo" target="_blank" rel="noopener">Play the demo</a>
+                        <a class="btn btn--lg" href="https://www.patreon.com/AvianAge" target="_blank" rel="noopener">Development blog</a>
                     </div>
                 </div>
             </article>
 
-            <article class="aa-card aa-card--flip">
-                <div class="aa-card__media">
-                    <a class="aa-shot aa-shot--main" href="imgs/avian-age/te-manawa-902ka.jpg" target="_blank" rel="noopener">
+            <article class="card card--flip">
+                <div class="card__media">
+                    <a class="shot shot--main" href="imgs/avian-age/te-manawa-902ka.jpg" target="_blank" rel="noopener">
                         <img src="imgs/avian-age/te-manawa-902ka.jpg" width="1600" height="900" loading="lazy" decoding="async"
                              alt="A River Older Than Mountains: an illustrated map of the Manawatū 902,000 years ago, with forest, the river, moa and other birds, and a timeline along the bottom."/>
                     </a>
-                    <ul class="aa-strip aa-strip--three">
+                    <ul class="strip strip--three">
                         <li>
-                            <a class="aa-shot" href="imgs/avian-age/te-manawa-2ma-strait.jpg" target="_blank" rel="noopener">
+                            <a class="shot" href="imgs/avian-age/te-manawa-2ma-strait.jpg" target="_blank" rel="noopener">
                                 <img src="imgs/avian-age/te-manawa-2ma-strait.jpg" width="1280" height="720" loading="lazy" decoding="async"
                                      alt="The Manawatū two million years ago: open sea, the Manawatū Strait, and two low islands."/>
                             </a>
-                            <span class="aa-strip__caption">2 million years ago: a sea strait</span>
+                            <span class="caption">2 million years ago: a sea strait</span>
                         </li>
                         <li>
-                            <a class="aa-shot" href="imgs/avian-age/te-manawa-1282ka-river.jpg" target="_blank" rel="noopener">
+                            <a class="shot" href="imgs/avian-age/te-manawa-1282ka-river.jpg" target="_blank" rel="noopener">
                                 <img src="imgs/avian-age/te-manawa-1282ka-river.jpg" width="1280" height="720" loading="lazy" decoding="async"
                                      alt="The Manawatū 1.28 million years ago: the young river crossing low land before the ranges have risen."/>
                             </a>
-                            <span class="aa-strip__caption">1.28 million: a river crosses the land</span>
+                            <span class="caption">1.28 million: a river crosses the land</span>
                         </li>
                         <li>
-                            <a class="aa-shot" href="imgs/avian-age/te-manawa-1ma-eruption.jpg" target="_blank" rel="noopener">
+                            <a class="shot" href="imgs/avian-age/te-manawa-1ma-eruption.jpg" target="_blank" rel="noopener">
                                 <img src="imgs/avian-age/te-manawa-1ma-eruption.jpg" width="1280" height="720" loading="lazy" decoding="async"
                                      alt="Illustrated ash clouds filling the screen during the Kidnappers eruption, one million years ago."/>
                             </a>
-                            <span class="aa-strip__caption">1 million: the Kidnappers eruption</span>
+                            <span class="caption">1 million: the Kidnappers eruption</span>
                         </li>
                     </ul>
                 </div>
-                <div class="aa-card__body">
-                    <p class="aa-card__kicker">Museum installation · Te Manawa, Palmerston North</p>
-                    <h3 class="aa-card__title">A River Older Than Mountains</h3>
+                <div class="card__body">
+                    <p class="kicker">Museum installation · Te Manawa, Palmerston North</p>
+                    <h3 class="card__title">A River Older Than Mountains</h3>
                     <p>
                         An adaptation of the Avian Age framework for Te Manawa Museum. Visitors
                         follow the Manawatū through two million years on a wall-sized living map,
@@ -284,34 +339,34 @@
                         all of it. Visitors keep the ecosystem healthy by choosing the right plants
                         for the climate.
                     </p>
-                    <dl class="aa-facts">
+                    <dl class="facts">
                         <div><dt>Format</dt><dd>4K wall, touchscreen console, runs unattended</dd></div>
                         <div><dt>Built with</dt><dd>JavaScript, p5.js, WebGL</dd></div>
                         <div><dt>Status</dt><dd>In final testing</dd></div>
                     </dl>
-                    <div class="aa-actions">
-                        <a class="aa-btn" href="mailto:robbie.k.art@proton.me?subject=A%20River%20Older%20Than%20Mountains">Ask about the installation</a>
+                    <div class="actions">
+                        <a class="btn btn--lg" href="mailto:robbie.k.art@proton.me?subject=A%20River%20Older%20Than%20Mountains">Ask about the installation</a>
                     </div>
                 </div>
             </article>
 
-            <div class="aa-follow">
-                <div class="aa-follow__text">
-                    <h3 class="aa-follow__title">Follow the project</h3>
+            <div class="follow">
+                <div class="follow__text">
+                    <h3 class="follow__title">Follow the project</h3>
                     <p>Playtests, devlogs and big updates. The Discord is where Avian Age is germinating.</p>
-                    <div class="aa-actions">
-                        <a class="aa-btn aa-btn--primary" href="https://discord.gg/GZbhG9RPuY" target="_blank" rel="noopener">Join the Discord</a>
-                        <a class="aa-btn" href="https://ruleofbirds.substack.com/" target="_blank" rel="noopener">Mailing list</a>
-                        <a class="aa-btn" href="https://verteks.itch.io/avian-age-demo" target="_blank" rel="noopener">itch.io page</a>
+                    <div class="actions">
+                        <a class="btn btn--lg btn--primary" href="https://discord.gg/GZbhG9RPuY" target="_blank" rel="noopener">Join the Discord</a>
+                        <a class="btn btn--lg" href="https://ruleofbirds.substack.com/" target="_blank" rel="noopener">Mailing list</a>
+                        <a class="btn btn--lg" href="https://verteks.itch.io/avian-age-demo" target="_blank" rel="noopener">itch.io page</a>
                     </div>
                 </div>
-                <a class="aa-follow__qr" href="https://discord.gg/GZbhG9RPuY" target="_blank" rel="noopener">
+                <a class="follow__qr" href="https://discord.gg/GZbhG9RPuY" target="_blank" rel="noopener">
                     <img src="imgs/discord_qr.png" width="132" height="132" loading="lazy" alt="QR code for the Avian Age Discord invite"/>
                     <span>Scan for Discord</span>
                 </a>
             </div>
 
-            <p class="aa__related">
+            <p class="page__related">
                 Also from the Avian Age world:
                 <a href="#spirit-feathers">Spirit Feathers</a>,
                 <a href="#moa-diagram">the moa diagram</a> and
@@ -319,257 +374,236 @@
             </p>
         </section>
 
-        <section class="projects" id="projects">
-            <h2 class="aa__title aa__title--minor">More projects</h2>
+        <!-- ===================== MULTIMEDIA DESIGN ===================== -->
+        <!--
+            One <section class="group"> per tool. A group stays hidden until it has a project in it,
+            and the buttons under the title are built from the groups that have projects.
+            To add a project, copy this into the group's <div class="works">:
 
-                <div class="project__info">
-                    <h3 class="project__title">
-                        Cell Visualizer<br/>JavaScript + p5.js system
-                    </h3>
-                    <p class="project__description">The simulation running in the background is a lightweight variant of this; 
-                        <br>An audio-responsive representation of cell replication, using Conway's game of life algorithm. 
-                        <br>This expands upon a class project for music visualisation; adding file switching capability and optimisations.</p>
-                    <a href="https://robin-haxx.github.io/cellVisualizer/" target="_blank">
-                        <div class="project__live-2">Run the app in browser</div>
-                    </a>
-                    <a href="https://github.com/robin-haxx/cellVisualizer" target="_blank">
-                        <div class="project__live-2">See the code</div>
-                    </a>
-                    <br/>
-                </div>
-                <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
-                <div class="project project-right">
-                <div class="project__info">
-                    <h3 class="project__title">
-                        
-                    </h3>
-                    <p class="project__description"></p>
-
-
-                </div>
-            </div>
-            <br/>
-            <br/>
-            <br/><br/>
-            <br/>
-            <br/>
-            <br/>
-
-            
-            <div class="project project-right" id="spirit-feathers">
-                <a href="https://verteks.itch.io/spirit-feathers" target="_blank">
-                    <div class="project__image-container retro">
-                        <div class="project__image-image">
-                            <img loading="lazy" decoding="async" src="imgs/birds2.png" alt=""/>
-                        </div>
-                    </div>
+            <article class="work" id="project-id">
+                <a class="shot" href="LINK" target="_blank" rel="noopener">
+                    <img src="imgs/IMAGE.png" loading="lazy" decoding="async" alt="What the image shows"/>
                 </a>
-                <div class="project__info">
-                    <h3 class="project__title">
-                        <br/><br/><br/>Spirit Feathers:<br/>Wairua Huruhuru
-                    </h3>
-                    <p class="project__description">A narrative game written and illustrated in 1 week with Twine (HTML5).<br/>Explore a mysterious forest and learn about NZ birds!</p>
-                    <a href="https://verteks.itch.io/spirit-feathers" target="_blank">
-                        <div class="project__live-2">Run the app in browser</div>
-                    </a>
-                    <a href="https://www.instagram.com/p/DRGvmXWgVdZ/?img_index=1" target="_blank">
-                        <div class="project__live-2">Instagram post</div>
-                    </a>
-                </div>
-            </div> 
-
-            
-                <!-- <div class="project project-right">
-                <div class="project__info">
-                    <h3 class="project__title">
-                        React (WIP):<br/>Teaching Te Reo with ML5.js
-                    </h3>
-                    <p class="project__description">An adaptation of another class project;<br/> this time one where I directly helped code the project file itself.<br/>
-                    ML5 is a lightweight, local (non-LLM) machine learning system, in this case using MediaPipe for hand and face tracking and expression and gesture detection. <br/><br/>
-                    I built this implementation to showcase how it can be used as a tool for teaching students Te Reo names for body parts, and other webcam interactions.</p>
-                    <a href="https://25-dsdn142.github.io/react-robin-haxx/" target="_blank">
-                        <div class="project__live-2">Link to run the program in browser</div>
-                    </a>
-
-                </div>
-                <a href="https://www.are.na/block/32590090" target="_blank">
-                    <div class="project__image-container todo">
-                        <div class="project__image-image">
-                            <img src="imgs/ml5.png" alt=""/>
-                        </div>
+                <div class="work__body">
+                    <p class="kicker">Type of project</p>
+                    <h4 class="work__title">Project name</h4>
+                    <p>Description.</p>
+                    <div class="actions">
+                        <a class="btn btn--primary" href="LINK" target="_blank" rel="noopener">Main link</a>
+                        <a class="btn" href="LINK" target="_blank" rel="noopener">Other link</a>
                     </div>
-                </a>
-                
-            </div> -->
-                
-            
+                </div>
+            </article>
+        -->
+        <section class="page" id="multimedia" data-tab aria-labelledby="md-title">
+            <header class="page__intro">
+                <h2 class="page__title" id="md-title">Multimedia Design</h2>
+                <nav class="subnav" aria-label="Multimedia Design sections"></nav>
+            </header>
 
+            <section class="group" id="touchdesigner">
+                <h3 class="group__title">TouchDesigner</h3>
+                <div class="works">
+                </div>
+            </section>
 
-            <div class="project project-left" id="moa-diagram">
-                <a href="https://23-mddn342.github.io/randomised-collection-robin-haxx/index.html" target="_blank">
-                    <div class="project__image-container retro">
-                        <div class="project__image-image">
-                            <img loading="lazy" decoding="async" src="imgs/moa.png" alt=""/>
+            <section class="group" id="houdini">
+                <h3 class="group__title">Houdini</h3>
+                <div class="works">
+                </div>
+            </section>
+
+            <section class="group" id="sketchup">
+                <h3 class="group__title">SketchUp</h3>
+                <div class="works">
+                    <article class="work" id="te-whare-rakau">
+                        <a class="shot" href="https://d2w9rnfcy7mm78.cloudfront.net/32588640/original_cf49430e910da8d0cdf9509456103ac0.png?1732804960?bc=0" target="_blank" rel="noopener">
+                            <img src="imgs/pounamu.png" width="1080" height="1280" loading="lazy" decoding="async"
+                                 alt="Presentation board for the Te Whare Rakau redesign: plans, sections, materials and interior renders."/>
+                        </a>
+                        <div class="work__body">
+                            <p class="kicker">Immersive installation for Te Papa</p>
+                            <h4 class="work__title">Te Whare Rakau redesign</h4>
+                            <p>A redesign for the reading room connecting Te Papa's Te Taiao and Bush City spaces; a focused experience that brings to life the deep geological processes that form our precious taonga.</p>
+                            <div class="actions">
+                                <a class="btn" href="https://www.are.na/block/32588377" target="_blank" rel="noopener">Design Process I: Sketchbook</a>
+                                <a class="btn" href="https://www.are.na/block/32588463" target="_blank" rel="noopener">Design Process II: Landscape Photography</a>
+                            </div>
                         </div>
-                    </div>
-                </a>
-                <div class="project__info">
-                    <h3 class="project__title">
-                        <br/><br/><br/>Moa diagram:<br/>Natural history data visualization
-                    </h3>
-                    <p class="project__description">A visualization of Aotaroa's prehistoric Moa populations.<br/>Developed for the "Avian Age" ecosim.</p>
-                    <a href="https://23-mddn342.github.io/randomised-collection-robin-haxx/index.html" target="_blank">
-                        <div class="project__live-2">Run the app in browser</div>
-                    </a>
-                    <a href="https://ruleofbirds.blog/post/747994168372101120/%F0%9D%9A%8D%F0%9D%9A%8E%F0%9D%9A%9F%F0%9D%9A%95%F0%9D%9A%98%F0%9D%9A%90%F0%9D%9F%B6%F0%9D%9F%B8%F0%9D%9F%B7" target="_blank">
-                        <div class="project__live-2">Read the blog post</div>
-                    </a>
+                    </article>
                 </div>
-            </div> 
+            </section>
 
-
-
-                        <div class="project project-right">
-                <div class="project__info">
-                    <h3 class="project__title">
-                        Shipwrecked:<br/>Adaptive VR adventure
-                    </h3>
-                    <p class="project__description">A VR island survival game built in Unreal Engine, showcasing interaction. Soundtrack orchestra builds when exposed to the elements, and ebbs to soft piano track when the player takes shelter. Music by Sai Natarajan (VIUS studios)</p>
-                    <a href="mailto:robbie.k.art@proton.me" target="_blank">
-                        <div class="project__live-2">Email me for the app file</div>
-                    </a>
-
+            <section class="group" id="godot">
+                <h3 class="group__title">Godot</h3>
+                <div class="works">
                 </div>
-                <a href="https://www.are.na/block/32590090" target="_blank">
-                    <div class="project__image-container todo">
-                        <div class="project__image-image">
-                            <video width="80%" height="80%" controls preload="metadata">
+            </section>
+
+            <section class="group" id="p5js-html">
+                <h3 class="group__title">p5.js / HTML</h3>
+                <div class="works">
+                    <article class="work" id="cell-visualizer">
+                        <div class="work__body">
+                            <p class="kicker">JavaScript + p5.js system</p>
+                            <h4 class="work__title">Cell Visualizer</h4>
+                            <p>The simulation running in the background is a lightweight variant of this. An audio-responsive representation of cell replication, using Conway's game of life algorithm. This expands upon a class project for music visualisation; adding file switching capability and optimisations.</p>
+                            <div class="actions">
+                                <a class="btn btn--primary" href="https://robin-haxx.github.io/cellVisualizer/" target="_blank" rel="noopener">Run the app in browser</a>
+                                <a class="btn" href="https://github.com/robin-haxx/cellVisualizer" target="_blank" rel="noopener">See the code</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work" id="spirit-feathers">
+                        <a class="shot" href="https://verteks.itch.io/spirit-feathers" target="_blank" rel="noopener">
+                            <img src="imgs/birds2.png" width="4032" height="3024" loading="lazy" decoding="async"
+                                 alt="Ink drawings of pīwakawaka and kākā."/>
+                        </a>
+                        <div class="work__body">
+                            <p class="kicker">Narrative game · Twine (HTML5)</p>
+                            <h4 class="work__title">Spirit Feathers: Wairua Huruhuru</h4>
+                            <p>A narrative game written and illustrated in 1 week with Twine (HTML5). Explore a mysterious forest and learn about NZ birds!</p>
+                            <div class="actions">
+                                <a class="btn btn--primary" href="https://verteks.itch.io/spirit-feathers" target="_blank" rel="noopener">Run the app in browser</a>
+                                <a class="btn" href="https://www.instagram.com/p/DRGvmXWgVdZ/?img_index=1" target="_blank" rel="noopener">Instagram post</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work" id="moa-diagram">
+                        <a class="shot" href="https://23-mddn342.github.io/randomised-collection-robin-haxx/index.html" target="_blank" rel="noopener">
+                            <img src="imgs/moa.png" width="1280" height="720" loading="lazy" decoding="async"
+                                 alt="Moa Species of Ancient Aotearoa: a chart of moa species, sized by height and coloured by island and habitat."/>
+                        </a>
+                        <div class="work__body">
+                            <p class="kicker">Natural history data visualization</p>
+                            <h4 class="work__title">Moa diagram</h4>
+                            <p>A visualization of Aotearoa's prehistoric Moa populations. Developed for the "Avian Age" ecosim.</p>
+                            <div class="actions">
+                                <a class="btn btn--primary" href="https://23-mddn342.github.io/randomised-collection-robin-haxx/index.html" target="_blank" rel="noopener">Run the app in browser</a>
+                                <a class="btn" href="https://ruleofbirds.blog/post/747994168372101120/%F0%9D%9A%8D%F0%9D%9A%8E%F0%9D%9A%9F%F0%9D%9A%95%F0%9D%9A%98%F0%9D%9A%90%F0%9D%9F%B6%F0%9D%9F%B8%F0%9D%9F%B7" target="_blank" rel="noopener">Read the blog post</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- <article class="work" id="te-reo-ml5">
+                        <a class="shot" href="https://25-dsdn142.github.io/react-robin-haxx/" target="_blank" rel="noopener">
+                            <img src="imgs/ml5.png" width="1080" height="720" loading="lazy" decoding="async" alt=""/>
+                        </a>
+                        <div class="work__body">
+                            <p class="kicker">React (WIP)</p>
+                            <h4 class="work__title">Teaching Te Reo with ML5.js</h4>
+                            <p>An adaptation of another class project; this time one where I directly helped code the project file itself.
+                            ML5 is a lightweight, local (non-LLM) machine learning system, in this case using MediaPipe for hand and face tracking and expression and gesture detection.
+                            I built this implementation to showcase how it can be used as a tool for teaching students Te Reo names for body parts, and other webcam interactions.</p>
+                            <div class="actions">
+                                <a class="btn btn--primary" href="https://25-dsdn142.github.io/react-robin-haxx/" target="_blank" rel="noopener">Link to run the program in browser</a>
+                            </div>
+                        </div>
+                    </article> -->
+
+                    <!-- <article class="work" id="fractal-tree">
+                        <a class="shot" href="https://robin-haxx.github.io/treeSite/" target="_blank" rel="noopener">
+                            <img src="imgs/p_tree.png" width="1280" height="720" loading="lazy" decoding="async" alt=""/>
+                        </a>
+                        <div class="work__body">
+                            <p class="kicker">Composition tool</p>
+                            <h4 class="work__title">Fractal tree</h4>
+                            <p>A first foray into interactive code art.</p>
+                            <div class="actions">
+                                <a class="btn btn--primary" href="https://robin-haxx.github.io/treeSite/" target="_blank" rel="noopener">Run the app</a>
+                                <a class="btn" href="https://github.com/robin-haxx/treeSite" target="_blank" rel="noopener">See the code</a>
+                            </div>
+                        </div>
+                    </article> -->
+                </div>
+            </section>
+
+            <section class="group" id="unreal-engine">
+                <h3 class="group__title">Unreal Engine</h3>
+                <div class="works">
+                    <article class="work" id="shipwrecked">
+                        <div class="shot">
+                            <video controls preload="metadata">
                                 <source src="video/shipwrecked_trailer.mp4" type="video/mp4">
-                                
-                              Your browser does not support the video tag.
-                              </video>
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="work__body">
+                            <p class="kicker">Adaptive VR adventure</p>
+                            <h4 class="work__title">Shipwrecked</h4>
+                            <p>A VR island survival game built in Unreal Engine, showcasing interaction. Soundtrack orchestra builds when exposed to the elements, and ebbs to soft piano track when the player takes shelter. Music by Sai Natarajan (VIUS studios)</p>
+                            <div class="actions">
+                                <a class="btn" href="mailto:robbie.k.art@proton.me">Email me for the app file</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <!-- ===================== ART ===================== -->
+        <!--
+            One <section class="group"> per kind of work, and one <article class="set"> per zine or series.
+            Images open full size in a new tab. Add "gallery__item--wide" to an <li> to make that image
+            span the full width; use "gallery gallery--zine" for pages that should sit two to a row, in order.
+
+            <article class="set" id="set-id">
+                <div class="set__head">
+                    <p class="kicker">Type of work</p>
+                    <h4 class="set__title">Name</h4>
+                    <p>Description.</p>
+                </div>
+                <ul class="gallery gallery--zine">
+                    <li>
+                        <a class="shot" href="imgs/art/PAGE-01.jpg" target="_blank" rel="noopener">
+                            <img src="imgs/art/PAGE-01.jpg" loading="lazy" decoding="async" alt="What the page shows"/>
+                        </a>
+                        <span class="caption">Pages 1–2</span>
+                    </li>
+                </ul>
+            </article>
+        -->
+        <section class="page" id="art" data-tab aria-labelledby="art-title">
+            <header class="page__intro">
+                <h2 class="page__title" id="art-title">Art</h2>
+                <nav class="subnav" aria-label="Art sections"></nav>
+            </header>
+
+            <section class="group" id="zines">
+                <h3 class="group__title">Zines</h3>
+            </section>
+
+            <section class="group" id="series">
+                <h3 class="group__title">Series</h3>
+
+                <article class="set" id="crystal-kowhai">
+                    <div class="set__head">
+                        <p class="kicker">Digital illustration</p>
+                        <h4 class="set__title">Crystal Kowhai</h4>
+                        <p>A pixel art illustration meaning to bring John Keulemans (Buller's Birds) - esque species illustration into the digital world of Avian Age. Designed to be printed at A1 or A2 in full, or as 9 x A5 individual plates.</p>
+                        <div class="actions">
+                            <a class="btn btn--primary" href="https://www.instagram.com/p/DCWBwSEpFcN/?img_index=1" target="_blank" rel="noopener">View on Instagram</a>
+                            <a class="btn" href="mailto:robbie.k.art@proton.me">Email me to inquire about prints/posters</a>
                         </div>
                     </div>
-                </a>
-                
-            </div>
-            <br/>
-            <!-- spacing buffer bc im lazy -->
-            <div class="project project-right">
-                <div class="project__info">
-                    <h3 class="project__title">
-                        
-                    </h3>
-                    <p class="project__description"></p>
+                    <ul class="gallery">
+                        <li class="gallery__item--wide">
+                            <a class="shot" href="imgs/kowhai.png" target="_blank" rel="noopener">
+                                <img src="imgs/kowhai.png" width="1920" height="1080" loading="lazy" decoding="async"
+                                     alt="Crystal Kowhai: six pixel-art plates of native birds among kōwhai, beside the full composition."/>
+                            </a>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+        </section>
 
+        </main>
 
-                </div>
-            </div>
-            <br/>
-            <br/>
-            <br/><br/>
-            <br/>
-            <br/>
-            <br/>
-
-
-            <!-- put a project in here -->
-            <div class="project project-left">
-                <a href="https://d2w9rnfcy7mm78.cloudfront.net/32588640/original_cf49430e910da8d0cdf9509456103ac0.png?1732804960?bc=0" target="_blank">
-                    <div class="project__image-container retro">
-                        <div class="project__image-image">
-                            <br/><br/><br/><img loading="lazy" decoding="async" src="imgs/pounamu.png"    alt=""width="20%"height="20%"/>
-                        </div>
-                    </div>
-                </a>
-                <div class="project__info">
-                    <h3 class="project__title">
-                        Te Whare Rakau redesign:<br/>Immersive installation for Te Papa
-                    </h3>
-                    <p class="project__description">A redesign for the reading room connecting Te Papa's Te Taiao and Bush City spaces; a focused experience that brings to life the deep geological processes that form our precious taonga.</p>
-                    <a href="https://www.are.na/block/32588377" target="_blank">
-                        <div class="project__live-2">Design Process I:  Sketchbook</div>
-                    </a>
-                    <a href="https://www.are.na/block/32588463" target="_blank">
-                        <div class="project__live-2">Design Process II: Landscape Photography</div>
-                    </a>
-                </div>
-            </div> 
-
-
-
-
-
-
-            <div class="project project-right" id="crystal-kowhai">
-                <div class="project__info">
-                    <h3 class="project__title">
-                        Crystal Kowhai:<br/>Digital Illustration
-                    </h3>
-                    <p class="project__description">A pixel art illustration meaning to bring John Keulemans (Buller's Birds) - esque species illustration into the digital world of Avian Age.<br/>Designed to be printed at A1 or A2 in full, or as 9 x A5 individual plates. </p>
-                    <a href="https://www.instagram.com/p/DCWBwSEpFcN/?img_index=1" target="_blank">
-                        <div class="project__live-2">View on Instagram</div>
-                    </a>
-                    <a href="mailto:robbie.k.art@proton.me" target="_blank">
-                        <div class="project__live-2">Email me to inquire about prints/posters</div>
-                    </a>
-                </div>
-                <a href="https://www.instagram.com/p/DCWBwSEpFcN/?img_index=1" target="_blank">
-                    <div class="project__image-container todo">
-                        <div class="project__image-image">
-                            <img loading="lazy" decoding="async" src="imgs/kowhai.png" alt=""/>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <!-- put a project in here -->
-            <!-- <div class="project project-right">
-                <div class="project__info">
-                    <h3 class="project__title">
-                        Fractal tree<br/>Composition tool
-                    </h3>
-                    <p class="project__description">A first foray into interactive code art.</p>
-                    <a href="https://robin-haxx.github.io/treeSite/" target="_blank">
-                        <div class="project__live-2">Run the app</div>
-                    </a>
-                    <a href="https://github.com/robin-haxx/treeSite" target="_blank">
-                        <div class="project__live-2">See the code</div>
-                    </a>
-                </div>
-                <a href="https://robin-haxx.github.io/treeSite/" target="_blank">
-                    <div class="project__image-container todo">
-                        <div class="project__image-image">
-                            <img src="imgs/p_tree.png" alt=""/>
-                        </div>
-                    </div>
-                </a>
-            </div> -->
-
-            
-
-
-        </section>  
-
-        <!-- <section class="contact" id="contact">
-            <h2 class="contact__heading section-heading">Contact</h2>
-            <p class="contact__text">Have a question or want to work together? Leave your details and I'll get back to you as soon as possible.</p>
-            <form class="contact__form" action="mailto:robbie.k.art@proton.me" >
-                <input class="contact__form-name" name="name" placeholder="Name"/>
-                <input class="contact__form-email" type="email" name="_replyto" placeholder="Email"/>
-                <textarea class="contact__form-message" name="message" placeholder="Message"></textarea>
-                <div class="contact__form-error-submit">
-                    <div class="form-error">
-                        <div class="form-error__name">Please enter your name.</div>
-                        <div class="form-error__email">Please enter a valid email.</div>
-                        <div class="form-error__msg">Please enter a message.</div>
-                    </div>
-                    <button type="button" class="contact__form-submit-2 project__live-2" id="form-submit">Submit</button>
-                </div>
-            </form>
-        </section> -->
         <footer class="footer">
-            <a href="#about">
+            <a href="#" class="to-top" aria-label="Back to top">
                 <div class="return-home">
                     <img src="imgs/up.png" alt=""/>
                 </div>
@@ -577,5 +611,7 @@
 
             <p class="copyright">Works showcased on this page ©2026 Robbie Kinnaird.</p>
         </footer>
+
+        <script src="site.js"></script>
     </body>
 </html>
