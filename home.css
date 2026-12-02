@@ -797,7 +797,7 @@ a:focus-visible,button:focus-visible {
     display: none
 }
 
-/* ===== Tab pages (Avian Age, Multimedia Design, Art) ===== */
+/* ===== Tab pages (Avian Age, Multimedia, Art) ===== */
 .page {
     width: min(1240px, 100% - 32px);
     margin: 9rem auto 0;
@@ -1152,7 +1152,7 @@ a.shot:hover img {
     border-radius: 3px 3px 0 0
 }
 
-/* ===== Multimedia Design: project cards ===== */
+/* ===== Multimedia: project cards ===== */
 .works {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1386,12 +1386,8 @@ a.shot:hover img {
     }
 }
 
-/* "Multimedia Design" becomes "Multimedia" so the four tabs fit on a phone */
+/* tighter nav spacing so the four tabs fit on a phone */
 @media (max-width: 480px) {
-    .nav-long {
-        display: none
-    }
-
     .navigation {
         margin-right: 0
     }
