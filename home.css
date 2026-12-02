@@ -1088,9 +1088,24 @@ a.shot:hover img {
     color: var(--muted)
 }
 
+.follow--blog {
+    margin-bottom: 5rem;
+    border-top: 4px solid var(--green);
+    box-shadow: 0 10px 30px rgba(31, 42, 35, 0.08)
+}
+
+.follow > .btn {
+    flex: none
+}
+
 @media (max-width: 600px) {
     .follow__qr {
         display: none
+    }
+
+    .follow--blog {
+        flex-direction: column;
+        align-items: flex-start
     }
 
     .strip--three {
@@ -1180,20 +1195,77 @@ a.shot:hover img {
     margin-bottom: 3rem
 }
 
+.set__head a:not(.btn) {
+    color: var(--green-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.set__list {
+    margin: 0.6rem 0 0 2.4rem
+}
+
+.set__list li {
+    list-style: disc
+}
+
+/* images share the row; a lone image takes the full width */
 .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 12px;
     align-items: start
 }
 
-/* zine pages: two to a row, in reading order */
-.gallery--zine {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+/* a single piece: description on the left, image on the right */
+.set--split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(20px, 4rem, 44px);
+    align-items: start
 }
 
-@media (max-width: 600px) {
-    .gallery--zine {
+.set--split .set__head {
+    margin-bottom: 0
+}
+
+/* zine: description beside the cover, then the inside pages as spreads */
+.set--zine {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px)
+}
+
+.set__cover {
+    width: 100%;
+    max-width: 300px
+}
+
+.spreads {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px clamp(16px, 3rem, 32px)
+}
+
+.spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2px;
+    align-items: start
+}
+
+.spread .caption {
+    grid-column: 1 / -1
+}
+
+@media (max-width: 900px) {
+    .set--split {
+        grid-template-columns: minmax(0, 1fr)
+    }
+}
+
+@media (max-width: 700px) {
+    .spreads {
         grid-template-columns: minmax(0, 1fr)
     }
 }

@@ -199,7 +199,7 @@
                 </p>
                 <div class="actions">
                     <a class="btn btn--lg btn--primary" href="#avian-age">Projects</a>
-                    <a class="btn btn--lg" href="https://www.patreon.com/AvianAge" target="_blank" rel="noopener">Development blog</a>
+                    <a class="btn btn--lg" href="https://www.patreon.com/cw/AvianAge/posts" target="_blank" rel="noopener">Development blog</a>
                     <a class="btn btn--lg" href="https://verteks.itch.io/avian-age-demo" target="_blank" rel="noopener">itch.io</a>
                     <a class="btn btn--lg" href="https://www.instagram.com/robbiek_art/" target="_blank" rel="noopener">Instagram</a>
                 </div>
@@ -270,7 +270,7 @@
                     </ul>
                 </div>
                 <div class="card__body">
-                    <p class="kicker">The game · In development</p>
+                    <p class="kicker">Video game | In independent development</p>
                     <h3 class="card__title">Avian Age</h3>
                     <p>
                         A real-time ecosystem game set in glacial-age Aotearoa. You play a kaitiaki,
@@ -288,12 +288,12 @@
                     </dl>
                     <div class="actions">
                         <a class="btn btn--lg btn--primary" href="https://verteks.itch.io/avian-age-demo" target="_blank" rel="noopener">Play the demo</a>
-                        <a class="btn btn--lg" href="https://www.patreon.com/AvianAge" target="_blank" rel="noopener">Development blog</a>
+                        <a class="btn btn--lg" href="https://www.patreon.com/cw/AvianAge/posts" target="_blank" rel="noopener">Development blog</a>
                     </div>
                 </div>
             </article>
 
-            <article class="card card--flip">
+            <article class="card card--flip" id="river-older-than-mountains">
                 <div class="card__media">
                     <a class="shot shot--main" href="imgs/avian-age/te-manawa-902ka.jpg" target="_blank" rel="noopener">
                         <img src="imgs/avian-age/te-manawa-902ka.jpg" width="1600" height="900" loading="lazy" decoding="async"
@@ -324,7 +324,7 @@
                     </ul>
                 </div>
                 <div class="card__body">
-                    <p class="kicker">Museum installation · Te Manawa, Palmerston North</p>
+                    <p class="kicker">Museum installation | Te Manawa, Palmerston North</p>
                     <h3 class="card__title">A River Older Than Mountains</h3>
                     <p>
                         An adaptation of the Avian Age framework for Te Manawa Museum. Visitors
@@ -349,6 +349,15 @@
                     </div>
                 </div>
             </article>
+
+            <div class="follow follow--blog" id="blog">
+                <div class="follow__text">
+                    <p class="kicker">Patreon</p>
+                    <h3 class="follow__title">Development blog</h3>
+                    <p>Development posts and updates for Avian Age.</p>
+                </div>
+                <a class="btn btn--lg btn--primary" href="https://www.patreon.com/cw/AvianAge/posts" target="_blank" rel="noopener">Read the blog</a>
+            </div>
 
             <div class="follow">
                 <div class="follow__text">
@@ -461,7 +470,7 @@
                                  alt="Ink drawings of pīwakawaka and kākā."/>
                         </a>
                         <div class="work__body">
-                            <p class="kicker">Narrative game · Twine (HTML5)</p>
+                            <p class="kicker">Narrative game | Twine (HTML5)</p>
                             <h4 class="work__title">Spirit Feathers: Wairua Huruhuru</h4>
                             <p>A narrative game written and illustrated in 1 week with Twine (HTML5). Explore a mysterious forest and learn about NZ birds!</p>
                             <div class="actions">
@@ -547,20 +556,30 @@
         <!--
             One <section class="group"> per kind of work, and one <article class="set"> per zine or series.
             Images open full size in a new tab. Add "gallery__item--wide" to an <li> to make that image
-            span the full width; use "gallery gallery--zine" for pages that should sit two to a row, in order.
+            span the full width. "set set--split" puts the description beside a single image.
+            A set without a set__head shows just the images.
 
-            <article class="set" id="set-id">
+            A zine: the cover sits beside the description, then the inside pages as spreads, two spreads to a row.
+            Each page has a small copy (-sm, 700px wide) shown on the page and a full-size one it links to.
+
+            <article class="set set--split set--zine" id="zine-id">
                 <div class="set__head">
-                    <p class="kicker">Type of work</p>
+                    <p class="kicker">Zine | 8 pages</p>
                     <h4 class="set__title">Name</h4>
                     <p>Description.</p>
                 </div>
-                <ul class="gallery gallery--zine">
-                    <li>
-                        <a class="shot" href="imgs/art/PAGE-01.jpg" target="_blank" rel="noopener">
-                            <img src="imgs/art/PAGE-01.jpg" loading="lazy" decoding="async" alt="What the page shows"/>
+                <a class="shot set__cover" href="imgs/art/ZINE/page-1.jpg" target="_blank" rel="noopener">
+                    <img src="imgs/art/ZINE/page-1-sm.jpg" loading="lazy" decoding="async" alt="Cover"/>
+                </a>
+                <ul class="spreads">
+                    <li class="spread">
+                        <a class="shot" href="imgs/art/ZINE/page-2.jpg" target="_blank" rel="noopener">
+                            <img src="imgs/art/ZINE/page-2-sm.jpg" loading="lazy" decoding="async" alt="Page 2: what it shows"/>
                         </a>
-                        <span class="caption">Pages 1–2</span>
+                        <a class="shot" href="imgs/art/ZINE/page-3.jpg" target="_blank" rel="noopener">
+                            <img src="imgs/art/ZINE/page-3-sm.jpg" loading="lazy" decoding="async" alt="Page 3: what it shows"/>
+                        </a>
+                        <span class="caption">2–3</span>
                     </li>
                 </ul>
             </article>
@@ -573,6 +592,57 @@
 
             <section class="group" id="zines">
                 <h3 class="group__title">Zines</h3>
+
+                <article class="set set--split set--zine" id="remnants-of-ruataniwha">
+                    <div class="set__head">
+                        <p class="kicker">Zine | 8 pages</p>
+                        <h4 class="set__title">Remnants of Ruataniwha</h4>
+                        <p>The name given to a strait of ocean that covered the lower North Island 2.4 to 1 million years ago, to the east of where land connections provided passage for ancient Aotearoa's native birds between the two islands.</p>
+                        <p>This zine is a spin-off to the project <a href="#river-older-than-mountains">A River Older Than Mountains</a>, the installation I am developing with Rafaela Gaspar for Te Manawa museum.</p>
+                        <div class="actions">
+                            <a class="btn btn--primary" href="https://www.instagram.com/p/DfBZVdOI5Sj/?img_index=1" target="_blank" rel="noopener">View on Instagram</a>
+                        </div>
+                    </div>
+                    <a class="shot set__cover" href="imgs/art/ruataniwha/page-1.jpg" target="_blank" rel="noopener">
+                        <img src="imgs/art/ruataniwha/page-1-sm.jpg" width="700" height="995" loading="lazy" decoding="async"
+                             alt="Cover of The Remnants of Ruataniwha, with a harrier over a satellite map."/>
+                    </a>
+                    <ul class="spreads">
+                        <li class="spread">
+                            <a class="shot" href="imgs/art/ruataniwha/page-2.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/ruataniwha/page-2-sm.jpg" width="700" height="995" loading="lazy" decoding="async"
+                                     alt="Page 2: map of the Manawatū and Ruataniwha straits."/>
+                            </a>
+                            <a class="shot" href="imgs/art/ruataniwha/page-3.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/ruataniwha/page-3-sm.jpg" width="700" height="995" loading="lazy" decoding="async"
+                                     alt="Page 3: text on the land rising to join the lower North Island to the South."/>
+                            </a>
+                            <span class="caption">2–3</span>
+                        </li>
+                        <li class="spread">
+                            <a class="shot" href="imgs/art/ruataniwha/page-4.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/ruataniwha/page-4-sm.jpg" width="700" height="995" loading="lazy" decoding="async"
+                                     alt="Page 4: Eyles' harrier and moa."/>
+                            </a>
+                            <a class="shot" href="imgs/art/ruataniwha/page-5.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/ruataniwha/page-5-sm.jpg" width="700" height="995" loading="lazy" decoding="async"
+                                     alt="Page 5: kiwi, a giant goose, Finsch's duck and takahē."/>
+                            </a>
+                            <span class="caption">4–5</span>
+                        </li>
+                        <li class="spread">
+                            <a class="shot" href="imgs/art/ruataniwha/page-6.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/ruataniwha/page-6-sm.jpg" width="700" height="995" loading="lazy" decoding="async"
+                                     alt="Page 6: tūī, kererū and takahē in forest."/>
+                            </a>
+                            <a class="shot" href="imgs/art/ruataniwha/page-7.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/ruataniwha/page-7-sm.jpg" width="700" height="995" loading="lazy" decoding="async"
+                                     alt="Page 7: kōkako and huia."/>
+                            </a>
+                            <span class="caption">6–7</span>
+                        </li>
+                    </ul>
+                </article>
             </section>
 
             <section class="group" id="series">
@@ -593,6 +663,51 @@
                             <a class="shot" href="imgs/kowhai.png" target="_blank" rel="noopener">
                                 <img src="imgs/kowhai.png" width="1920" height="1080" loading="lazy" decoding="async"
                                      alt="Crystal Kowhai: six pixel-art plates of native birds among kōwhai, beside the full composition."/>
+                            </a>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="group" id="illustration">
+                <h3 class="group__title">Illustration</h3>
+
+                <article class="set set--split" id="pohutukawa-kereru">
+                    <div class="set__head">
+                        <p class="kicker">Digital illustration</p>
+                        <h4 class="set__title">Pōhutukawa and Kererū</h4>
+                        <p>Designed for the WCL Library Card competition, also featuring:</p>
+                        <ul class="set__list">
+                            <li>Kererū (NZ Wood Pigeon)</li>
+                            <li>Whē / Rō (NZ Mantis)</li>
+                            <li>Mokomoko (Duvaucel's Gecko)</li>
+                        </ul>
+                        <div class="actions">
+                            <a class="btn btn--primary" href="https://www.instagram.com/p/DO76P92gfvf/?img_index=1" target="_blank" rel="noopener">View on Instagram</a>
+                        </div>
+                    </div>
+                    <ul class="gallery">
+                        <li>
+                            <a class="shot" href="imgs/art/pohutukawa-kereru.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/pohutukawa-kereru.jpg" width="918" height="622" loading="lazy" decoding="async"
+                                     alt="Pixel art of a kererū, mantis and gecko on a pōhutukawa branch."/>
+                            </a>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="set">
+                    <ul class="gallery">
+                        <li>
+                            <a class="shot" href="imgs/art/piwakawaka.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/piwakawaka.jpg" width="1600" height="1600" loading="lazy" decoding="async"
+                                     alt="Painting of a pīwakawaka among pale flowers on gold branches."/>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="shot" href="imgs/art/mountains.jpg" target="_blank" rel="noopener">
+                                <img src="imgs/art/mountains.jpg" width="2000" height="1414" loading="lazy" decoding="async"
+                                     alt="Snow-covered mountains seen from above, washed in white and blue."/>
                             </a>
                         </li>
                     </ul>
