@@ -1156,8 +1156,7 @@ a.shot:hover img {
 .works {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(16px, 3rem, 32px);
-    align-items: start
+    gap: clamp(16px, 3rem, 32px)
 }
 
 @media (max-width: 800px) {
@@ -1166,12 +1165,83 @@ a.shot:hover img {
     }
 }
 
+/* cards in a row share a height, with their buttons lined up along the bottom */
 .work {
+    display: flex;
+    flex-direction: column;
     padding: clamp(14px, 2.4rem, 24px)
+}
+
+.work__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column
+}
+
+.work__body .actions {
+    margin-top: auto;
+    padding-top: 2.6rem
+}
+
+/* a project without an image takes a full row, after the ones with images */
+.work:not(:has(.shot)) {
+    grid-column: 1 / -1;
+    order: 1
 }
 
 .work .shot {
     margin-bottom: 2rem
+}
+
+/* tall image in a landscape frame: fills the frame, scrolls down on hover */
+.work .shot--tall img {
+    object-fit: cover;
+    object-position: 50% 0;
+    transition: object-position 4s ease-in-out
+}
+
+.work a.shot--tall:hover img,.work a.shot--tall:focus-visible img {
+    transform: none;
+    object-position: 50% 100%
+}
+
+.work__media {
+    margin-bottom: 2rem
+}
+
+.work__media .shot {
+    margin-bottom: 0
+}
+
+/* two groups side by side (Houdini, Unreal Engine) */
+.group-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7rem clamp(16px, 3rem, 32px);
+    align-items: start;
+    margin-top: 7rem
+}
+
+.group-row > .group {
+    margin-top: 0
+}
+
+.group-row + .group {
+    margin-top: 7rem
+}
+
+.page__intro + .group-row {
+    margin-top: 0
+}
+
+.group-row .works {
+    grid-template-columns: minmax(0, 1fr)
+}
+
+@media (max-width: 800px) {
+    .group-row {
+        grid-template-columns: minmax(0, 1fr)
+    }
 }
 
 .work__title {
@@ -1350,7 +1420,7 @@ a.shot:hover img {
         scroll-behavior: auto
     }
 
-    .shot img,.btn {
+    .shot img,.btn,.work .shot--tall img {
         transition: none
     }
 

@@ -410,44 +410,66 @@
                 <nav class="subnav" aria-label="Multimedia sections"></nav>
             </header>
 
-            <section class="group" id="touchdesigner">
-                <h3 class="group__title">TouchDesigner</h3>
-                <div class="works">
-                </div>
-            </section>
-
+            <!-- Houdini and Unreal Engine sit side by side -->
+            <div class="group-row">
             <section class="group" id="houdini">
                 <h3 class="group__title">Houdini</h3>
                 <div class="works">
-                </div>
-            </section>
-
-            <section class="group" id="sketchup">
-                <h3 class="group__title">SketchUp</h3>
-                <div class="works">
-                    <article class="work" id="te-whare-rakau">
-                        <a class="shot" href="https://d2w9rnfcy7mm78.cloudfront.net/32588640/original_cf49430e910da8d0cdf9509456103ac0.png?1732804960?bc=0" target="_blank" rel="noopener">
-                            <img src="imgs/pounamu.png" width="1080" height="1280" loading="lazy" decoding="async"
-                                 alt="Presentation board for the Te Whare Rakau redesign: plans, sections, materials and interior renders."/>
-                        </a>
+                    <article class="work" id="lost-river">
+                        <div class="work__media">
+                            <div class="shot">
+                                <video controls preload="metadata">
+                                    <source src="video/lost-river.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            <ul class="strip strip--two">
+                                <li>
+                                    <a class="shot" href="imgs/multimedia/lost-river-wip.jpg" target="_blank" rel="noopener">
+                                        <img src="imgs/multimedia/lost-river-wip.jpg" width="2000" height="1125" loading="lazy" decoding="async"
+                                             alt="Works in progress: procedural rock faces with bones and a figure in a canyon, and Houdini node and code screenshots."/>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="shot" href="imgs/multimedia/lost-river-collection.jpg" target="_blank" rel="noopener">
+                                        <img src="imgs/multimedia/lost-river-collection.jpg" width="2000" height="1125" loading="lazy" decoding="async"
+                                             alt="A collection: limestone rock faces, rib cage bones and sedge grass variations."/>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                         <div class="work__body">
-                            <p class="kicker">Immersive installation for Te Papa</p>
-                            <h4 class="work__title">Te Whare Rakau redesign</h4>
-                            <p>A redesign for the reading room connecting Te Papa's Te Taiao and Bush City spaces; a focused experience that brings to life the deep geological processes that form our precious taonga.</p>
+                            <h4 class="work__title">Lost River</h4>
                             <div class="actions">
-                                <a class="btn" href="https://www.are.na/block/32588377" target="_blank" rel="noopener">Design Process I: Sketchbook</a>
-                                <a class="btn" href="https://www.are.na/block/32588463" target="_blank" rel="noopener">Design Process II: Landscape Photography</a>
+                                <a class="btn btn--primary" href="https://www.instagram.com/p/DWQwyutgfxC/" target="_blank" rel="noopener">Modeling timelapse</a>
                             </div>
                         </div>
                     </article>
                 </div>
             </section>
 
-            <section class="group" id="godot">
-                <h3 class="group__title">Godot</h3>
+            <section class="group" id="unreal-engine">
+                <h3 class="group__title">Unreal Engine</h3>
                 <div class="works">
+                    <article class="work" id="shipwrecked">
+                        <div class="shot">
+                            <video controls preload="metadata">
+                                <source src="video/shipwrecked_trailer.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="work__body">
+                            <p class="kicker">Adaptive VR adventure</p>
+                            <h4 class="work__title">Shipwrecked</h4>
+                            <p>A VR island survival game built in Unreal Engine, showcasing interaction. Soundtrack orchestra builds when exposed to the elements, and ebbs to soft piano track when the player takes shelter. Music by Sai Natarajan (VIUS studios)</p>
+                            <div class="actions">
+                                <a class="btn" href="mailto:robbie.k.art@proton.me">Email me for the app file</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </section>
+            </div>
 
             <section class="group" id="p5js-html">
                 <h3 class="group__title">p5.js / HTML</h3>
@@ -529,27 +551,56 @@
                 </div>
             </section>
 
-            <section class="group" id="unreal-engine">
-                <h3 class="group__title">Unreal Engine</h3>
+            <section class="group" id="godot">
+                <h3 class="group__title">Godot</h3>
                 <div class="works">
-                    <article class="work" id="shipwrecked">
-                        <div class="shot">
-                            <video controls preload="metadata">
-                                <source src="video/shipwrecked_trailer.mp4" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>
-                        </div>
+                </div>
+            </section>
+
+            <!-- Spatial and TouchDesigner sit side by side -->
+            <div class="group-row">
+            <section class="group" id="spatial">
+                <h3 class="group__title">Spatial</h3>
+                <div class="works">
+                    <article class="work" id="te-whare-rakau">
+                        <a class="shot shot--tall" href="https://d2w9rnfcy7mm78.cloudfront.net/32588640/original_cf49430e910da8d0cdf9509456103ac0.png?1732804960?bc=0" target="_blank" rel="noopener">
+                            <img src="imgs/multimedia/te-whare-rakau.jpg" width="914" height="1280" loading="lazy" decoding="async"
+                                 alt="Presentation board for the Te Whare Rakau redesign: plans, sections, materials and interior renders."/>
+                        </a>
                         <div class="work__body">
-                            <p class="kicker">Adaptive VR adventure</p>
-                            <h4 class="work__title">Shipwrecked</h4>
-                            <p>A VR island survival game built in Unreal Engine, showcasing interaction. Soundtrack orchestra builds when exposed to the elements, and ebbs to soft piano track when the player takes shelter. Music by Sai Natarajan (VIUS studios)</p>
+                            <p class="kicker">Immersive installation for Te Papa</p>
+                            <h4 class="work__title">Te Whare Rakau redesign</h4>
+                            <p>A redesign for the reading room connecting Te Papa's Te Taiao and Bush City spaces; a focused experience that brings to life the deep geological processes that form our precious taonga.</p>
                             <div class="actions">
-                                <a class="btn" href="mailto:robbie.k.art@proton.me">Email me for the app file</a>
+                                <a class="btn" href="https://www.are.na/block/32588377" target="_blank" rel="noopener">Design Process I: Sketchbook</a>
+                                <a class="btn" href="https://www.are.na/block/32588463" target="_blank" rel="noopener">Design Process II: Landscape Photography</a>
                             </div>
                         </div>
                     </article>
                 </div>
             </section>
+
+            <section class="group" id="touchdesigner">
+                <h3 class="group__title">TouchDesigner</h3>
+                <div class="works">
+                    <article class="work" id="pounamu-wall">
+                        <div class="shot">
+                            <video controls preload="metadata">
+                                <source src="video/pounamu-wall.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="work__body">
+                            <h4 class="work__title">Interactive Pounamu Wall</h4>
+                            <p>Touch-responsive, morphing pounamu material to be displayed in the Te Whare Rakau space. Coded in TouchDesigner.</p>
+                            <div class="actions">
+                                <a class="btn btn--primary" href="https://www.instagram.com/stories/highlights/18058941946992399/" target="_blank" rel="noopener">Tech Art Showreel</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            </div>
         </section>
 
         <!-- ===================== ART ===================== -->
